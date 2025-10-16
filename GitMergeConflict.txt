@@ -1,0 +1,23 @@
+//Git Initialization
+git init
+echo 'function SayHello(){console.log("Hello,World!");}'>App.js
+git add App.js
+git commit -m "Initial Commit"
+//Creating two seperate branches
+git checkout -b feature1
+git checkout main
+git checkout -b feature2
+//Changes made by Alice on App.js
+git checkout feature1
+echo 'function SayHello(){console.log("Hello,Alice!");}'>App.js
+git add App.js
+git commit -m "Alice's Changes"
+//Changes made by Bob on App.js
+git checkout feature2
+echo 'function SayHello(){console.log("Hello,Bob!");}'>App.js
+git add App.js
+git commit -m "Bob's Changes"
+//Merging the two branches
+git checkout main
+git merge feature1
+git merge feature2
